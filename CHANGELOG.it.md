@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md)
 
+## 2.1.2 (2026-12-16)
+
+### Correzioni
+- Dopo la chiusura di una finestra massimizzata il widget non si nascondeva: restava uno spazio vuoto, visibile nei pannelli che disegnano uno sfondo dietro ai widget.
+
 ## 2.1.1 (2026-12-16)
 
 ### Aggiunte

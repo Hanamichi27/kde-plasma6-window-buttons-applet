@@ -178,6 +178,9 @@ Item {
     Repeater {
         id: tasksRepeater
 
+        // here and not in the delegate: Qt drops the calls made by a destroyed item
+        onItemRemoved: Qt.callLater(plasmaTasksItem.updateWindowState)
+
         model: DelegateModel {
             model: tasksModel
 
@@ -257,11 +260,6 @@ Item {
 
                     if (plasmaTasksItem.targetTaskItem === task)
                         plasmaTasksItem.targetTaskItem = null;
-
-                    Qt.callLater(function() {
-                        if (plasmaTasksItem)
-                            plasmaTasksItem.updateWindowState();
-                    });
                 }
             }
         }

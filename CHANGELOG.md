@@ -2,6 +2,11 @@
 
 [Italiano](CHANGELOG.it.md)
 
+## 2.1.2 (2026-12-16)
+
+### Fixed
+- After closing a maximized window the widget did not hide: it stayed as an empty slot, visible on panels that draw a background behind widgets.
+
 ## 2.1.1 (2026-12-16)
 
 ### Added
