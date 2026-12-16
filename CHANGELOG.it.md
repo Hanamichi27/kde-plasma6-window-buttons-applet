@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md)
 
+## 2.0.1 (2026-12-16)
+
+### Correzioni
+- Il link "Sito web" nella pagina Informazioni punta al repository del plasmoide.
+- Tolto il pulsante "scrivi all'autore" dalla pagina Informazioni: non c'è un indirizzo di contatto.
+
 ## 2.0.0 (2026-12-16)
 
 ### Modifiche

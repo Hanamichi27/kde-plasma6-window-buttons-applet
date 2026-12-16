@@ -3,7 +3,6 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "no email",
                 "Name": "Hanamichi27"
             }
         ],
@@ -13,8 +12,8 @@
         "Id": "io.github.hanamichi27.windowbuttons",
         "License": "GPL-2.0-or-later",
         "Name": "Window Buttons",
-        "Version": "2.0.0",
-        "Website": "https://github.com/Hanamichi27",
+        "Version": "2.0.1",
+        "Website": "https://github.com/Hanamichi27/kde-plasma6-window-buttons-applet",
         "Name[it]": "Pulsanti Finestra",
         "Description[it]": "Pulsanti delle finestre per i pannelli di Plasma 6 con supporto alle finestre massimizzate"
     },

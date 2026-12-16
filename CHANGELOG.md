@@ -2,6 +2,12 @@
 
 [Italiano](CHANGELOG.it.md)
 
+## 2.0.1 (2026-12-16)
+
+### Fixed
+- The website link on the About page points to the widget repository.
+- Removed the "send an email" button on the About page: there is no contact address.
+
 ## 2.0.0 (2026-12-16)
 
 ### Changed
