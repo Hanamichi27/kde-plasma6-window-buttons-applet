@@ -1,0 +1,385 @@
+/*
+*  SPDX-FileCopyrightText: 2026 https://github.com/Hanamichi27
+*
+*  This file is part of applet-window-buttons
+*
+*  SPDX-License-Identifier: GPL-2.0-or-later
+*/
+import "../../code/tools.js" as ModelTools
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import org.kde.appletdecoration as AppletDecoration
+import org.kde.plasma.core as PlasmaCore
+
+Rectangle {
+    id: listContent
+
+    property int orientation
+    property double itemWidth
+    property double itemHeight
+    property int buttonSize: 100
+    property int buttonsFirstMargin: 0
+    property int buttonsLastMargin: 0
+    property int buttonsSpacing: 0
+    property string buttonsStr
+    property var tasksPreparedArray: []
+    readonly property int margin: 0
+    readonly property double iconHeight: itemHeight * (buttonSize / 100) - margin * 2
+    readonly property string appliedScheme: {
+        if (selectedScheme === "_plasmatheme_")
+            return plasmaThemeExtended.colors.schemeFile;
+        else if (selectedScheme === "kdeglobals")
+            return colorsModel.defaultSchemeFile();
+        return selectedScheme;
+    }
+
+    signal coordinatesChanged()
+    signal modelOrderChanged()
+
+    function initButtons() {
+        if (!buttonsRecreator.running)
+            buttonsRecreator.start();
+    }
+
+    function initializeControlButtonsModel() {
+        sharedDecorationItem.createDecoration();
+        var buttonsList = buttonsStr.split('|');
+        ModelTools.initializeControlButtonsModel(buttonsList, tasksPreparedArray, controlButtonsModel, false);
+        listView.splitterIndex = ModelTools.indexOfSplitter(controlButtonsModel);
+        coordinatesTimer.start();
+    }
+
+    function buttonsListStr() {
+        var str = "";
+        for (var i = 0; i < controlButtonsModel.count; ++i) {
+            str = str + String(controlButtonsModel.get(i).buttonType);
+            if (i !== controlButtonsModel.count - 1)
+                str = str + "|";
+        }
+        return str;
+    }
+
+    function triggerUpdateFromPlasma() {
+        if (plasmaThemeExtended.isActive)
+            listContent.initButtons();
+    }
+
+    radius: 4
+    anchors.margins: margin
+    Layout.minimumWidth: width
+    Layout.preferredWidth: Layout.minimumWidth
+    Layout.maximumWidth: Layout.minimumWidth
+    Layout.minimumHeight: height
+    Layout.preferredHeight: Layout.minimumHeight
+    Layout.maximumHeight: Layout.minimumHeight
+    width: listView.childrenRect.width + 2 * margin
+    height: listView.childrenRect.height + 2 * margin
+
+    Component.onCompleted: {
+        initButtons();
+        coordinatesChanged();
+    }
+
+    Connections {
+        target: root
+        function onCurrentPluginChanged() {
+            listContent.initButtons();
+        }
+    }
+
+    Connections {
+        target: plasmaThemeExtended
+        function onThemeChanged() {
+            triggerUpdateFromPlasma();
+        }
+    }
+
+    ListModel {
+        id: controlButtonsModel
+    }
+
+    SystemPalette {
+        id: palette
+    }
+
+    ListView {
+        id: listView
+        property int splitterIndex: -1
+
+        width: childrenRect.width
+        height: itemHeight
+        model: controlButtonsModel
+        orientation: listContent.orientation
+        delegate: auroraeThemeEngine.isEnabled ? auroraeButtonComponent : pluginButtonComponent
+        currentIndex: loc.initIndex
+        onWidthChanged: coordinatesTimer.start()
+
+        moveDisplaced: Transition {
+            NumberAnimation {
+                properties: "x"
+                duration: 150
+                easing.type: Easing.Linear
+            }
+        }
+
+        move: Transition {
+            NumberAnimation {
+                properties: "x"
+                duration: 75
+                easing.type: Easing.Linear
+            }
+        }
+    }
+
+    MouseArea {
+        id: loc
+        property int initButton: -1
+        property int initIndex: -1
+        property int index: listView.indexAt(mouseX, mouseY)
+        readonly property bool buttonIsDragged: initButton !== -1 || initIndex !== -1
+
+        anchors.fill: parent
+        pressAndHoldInterval: 200
+        cursorShape: Qt.DragMoveCursor
+        onPressAndHold: {
+            initIndex = listView.indexAt(mouseX, mouseY);
+            if (initIndex >= 0 && initIndex < controlButtonsModel.count)
+                initButton = controlButtonsModel.get(initIndex).buttonType;
+        }
+        onReleased: {
+            initIndex = -1;
+            initButton = -1;
+        }
+        onPositionChanged: {
+            if (containsPress && initIndex !== -1 && index !== -1 && index !== initIndex) {
+                controlButtonsModel.move(initIndex, index, 1);
+                initIndex = index;
+                root.currentButtons = buttonsListStr();
+                listView.splitterIndex = ModelTools.indexOfSplitter(controlButtonsModel);
+            }
+        }
+    }
+
+    Component {
+        id: pluginButtonComponent
+
+        Rectangle {
+            id: decorationButton
+            readonly property bool isVisibleButton: index >= 0 && index < listView.splitterIndex
+            readonly property bool isFirstVisibleButton: index === 0 && listView.splitterIndex > 0
+            readonly property bool isLastVisibleButton: index >= 0 && index === listView.splitterIndex - 1
+            readonly property bool isButtonSplitter: index >= 0 && index === listView.splitterIndex
+            property int leftMargin: 0
+            property int rightMargin: 0
+
+            y: (itemHeight - iconHeight) / 2
+            width: isButtonSplitter && !loc.buttonIsDragged ? Math.min(listContent.iconHeight / 2, 6 + buttonsLastMargin) : listContent.iconHeight + leftMargin + rightMargin
+            height: listContent.iconHeight + 2 * listContent.margin
+            color: {
+                if (listView.currentIndex === index) {
+                    if (index !== listView.splitterIndex)
+                        return palette.highlight;
+                    else
+                        return "#25ff0000";
+                }
+                return "transparent";
+            }
+
+            Binding {
+                target: decorationButton
+                property: "leftMargin"
+                value: {
+                    if (loc.buttonIsDragged)
+                        return buttonsSpacing / 2;
+
+                    if (isFirstVisibleButton)
+                        return buttonsFirstMargin;
+                    else if (isVisibleButton)
+                        return buttonsSpacing;
+                    return listContent.margin;
+                }
+            }
+
+            Binding {
+                target: decorationButton
+                property: "rightMargin"
+                value: {
+                    if (loc.buttonIsDragged)
+                        return buttonsSpacing / 2;
+
+                    if (isLastVisibleButton)
+                        return buttonsLastMargin;
+
+                    return listContent.margin;
+                }
+            }
+
+            AppletDecoration.Button {
+                id: cButton
+
+                function updateCoordinates() {
+                    var translated = cButton.mapToItem(listView, 0, 0);
+                    cButton.localX = translated.x;
+                    cButton.localY = translated.y;
+                }
+
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: parent.leftMargin
+                opacity: listView.splitterIndex !== -1 && listView.splitterIndex < index ? 0.4 : 1
+                width: isButtonSplitter ? parent.width : listContent.iconHeight
+                height: isButtonSplitter ? parent.height : listContent.iconHeight
+                bridge: bridgeItem.bridge
+                sharedDecoration: sharedDecorationItem
+                type: model.buttonType
+                isOnAllDesktops: false
+                isMaximized: false
+                scheme: appliedScheme
+                visible: model.buttonType !== AppletDecoration.Types.Custom
+
+                Connections {
+                    target: listContent
+                    function onCoordinatesChanged() {
+                        cButton.updateCoordinates();
+                    }
+                }
+            }
+
+            Rectangle {
+                height: parent.height - listContent.margin
+                width: 4
+                border.width: 1
+                anchors.left: parent.left
+                color: palette.highlight
+                border.color: palette.highlight
+                visible: model.buttonType === AppletDecoration.Types.Custom
+                opacity: 0.75
+            }
+
+            Behavior on leftMargin {
+                NumberAnimation {
+                    duration: 50
+                    easing.type: Easing.Linear
+                }
+            }
+
+            Behavior on rightMargin {
+                NumberAnimation {
+                    duration: 50
+                    easing.type: Easing.Linear
+                }
+            }
+        }
+    }
+    Component {
+        id: auroraeButtonComponent
+
+        Rectangle {
+            id: auroraeButton
+            readonly property bool isVisibleButton: index >= 0 && index < listView.splitterIndex
+            readonly property bool isFirstVisibleButton: index === 0 && listView.splitterIndex > 0
+            readonly property bool isLastVisibleButton: index >= 0 && index === listView.splitterIndex - 1
+            readonly property bool isButtonSplitter: index >= 0 && index === listView.splitterIndex
+            property int leftMargin: 0
+            property int rightMargin: 0
+
+            y: (itemHeight - iconHeight) / 2
+            width: isButtonSplitter && !loc.buttonIsDragged ? Math.min(listContent.iconHeight / 2, 6 + buttonsLastMargin) : auroraeThemeEngine.buttonRatio * listContent.iconHeight + leftMargin + rightMargin
+            height: listContent.iconHeight + 2 * listContent.margin
+            color: {
+                if (listView.currentIndex === index) {
+                    if (index !== listView.splitterIndex)
+                        return palette.highlight;
+                    else
+                        return "#25ff0000";
+                }
+                return "transparent";
+            }
+
+            Binding {
+                target: auroraeButton
+                property: "leftMargin"
+                value: {
+                    if (loc.buttonIsDragged)
+                        return buttonsSpacing / 2;
+
+                    if (isFirstVisibleButton)
+                        return buttonsFirstMargin;
+                    else if (isVisibleButton)
+                        return buttonsSpacing;
+                    return listContent.margin;
+                }
+            }
+
+            Binding {
+                target: auroraeButton
+                property: "rightMargin"
+                value: {
+                    if (loc.buttonIsDragged)
+                        return buttonsSpacing / 2;
+
+                    if (isLastVisibleButton)
+                        return buttonsLastMargin;
+
+                    return listContent.margin;
+                }
+            }
+
+            AppletDecoration.AuroraeButton {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: parent.leftMargin
+                opacity: listView.splitterIndex !== -1 && listView.splitterIndex < index ? 0.4 : 1
+                width: auroraeThemeEngine.buttonRatio * height
+                height: listContent.iconHeight
+                isOnAllDesktops: false
+                isMaximized: false
+                buttonType: model.buttonType
+                auroraeTheme: auroraeThemeEngine
+                visible: model.buttonType !== AppletDecoration.Types.Custom
+            }
+
+            Rectangle {
+                anchors.left: parent.left
+                height: parent.height
+                width: 4
+                border.width: 1
+                color: palette.highlight
+                border.color: palette.highlight
+                visible: model.buttonType === AppletDecoration.Types.Custom
+                opacity: 0.75
+            }
+
+            Behavior on leftMargin {
+                NumberAnimation {
+                    duration: 50
+                    easing.type: Easing.Linear
+                }
+            }
+
+            Behavior on rightMargin {
+                NumberAnimation {
+                    duration: 50
+                    easing.type: Easing.Linear
+                }
+            }
+        }
+    }
+
+    Timer {
+        id: buttonsRecreator
+        interval: 200
+        onTriggered: {
+            initializeControlButtonsModel();
+        }
+    }
+
+    Timer {
+        id: coordinatesTimer
+        interval: 350
+        onTriggered: {
+            listContent.coordinatesChanged();
+        }
+    }
+}

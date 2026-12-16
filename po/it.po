@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Minimize"
+msgstr "Riduci a icona"
+
+msgid "Restore"
+msgstr "Ripristina"
+
+msgid "Maximize"
+msgstr "Ingrandisci"
+
+msgid "Only on this desktop"
+msgstr "Solo su questo desktop"
+
+msgid "On all desktops"
+msgstr "Su tutti i desktop"
+
+msgid "Do not keep above others"
+msgstr "Non tenere sopra le altre"
+
+msgid "Keep above others"
+msgstr "Tieni sopra le altre"
+
+msgid "Middle click: vertically. Right click: horizontally."
+msgstr "Clic centrale: in verticale. Clic destro: in orizzontale."
+
+msgid "Show:"
+msgstr "Mostra:"
+
+msgid "Always visible"
+msgstr "Sempre visibile"
+
+msgid "There is an active window"
+msgstr "È presente una finestra attiva"
+
+msgid "A maximized window is visible"
+msgstr "È visibile una finestra massimizzata"
+
+msgid "At least one window is visible"
+msgstr "È visibile almeno una finestra"
+
+msgid "When hidden:"
+msgstr "Quando nascosto:"
+
+msgid "Slide animation"
+msgstr "Animazione a scorrimento"
+
+msgid "Keep empty space"
+msgstr "Mantieni spazio vuoto"
+
+msgid "Animation:"
+msgstr "Animazione:"
+
+msgid "Use a custom duration"
+msgstr "Usa durata personalizzata"
+
+msgid "Duration:"
+msgstr "Durata:"
+
+msgid "Acceleration:"
+msgstr "Accelerazione:"
+
+msgid "None"
+msgstr "Nessuna"
+
+msgid "Light"
+msgstr "Leggera"
+
+msgid "Default"
+msgstr "Predefinita"
+
+msgid "Fast"
+msgstr "Veloce"
+
+msgid "Aggressive"
+msgstr "Aggressiva"
+
+msgid "Filters:"
+msgstr "Filtri:"
+
+msgid "Show only for windows on the current screen"
+msgstr "Mostra solo per le finestre sullo schermo attuale"
+
+msgid "Active window per screen"
+msgstr "Finestra attiva per singolo schermo"
+
+msgid "Appearance:"
+msgstr "Aspetto:"
+
+msgid "Show the buttons as inactive when appropriate"
+msgstr "Mostra i pulsanti in stato inattivo quando necessario"
+
+msgid "Show tooltips on hover"
+msgstr "Mostra i suggerimenti al passaggio del mouse"
+
+msgid "Maximize button:"
+msgstr "Ingrandisci:"
+
+msgid "Middle click vertically, right click horizontally"
+msgstr "Clic centrale in verticale, clic destro in orizzontale"
+
+msgid "Hide the titlebar of maximized windows"
+msgstr "Nascondi barra del titolo alle finestre massimizzate"
+
+msgid "Decoration:"
+msgstr "Decorazione:"
+
+msgid "Use the system window decoration"
+msgstr "Usa decorazione finestra di sistema"
+
+msgid "Colors:"
+msgstr "Colori:"
+
+msgid "Buttons:"
+msgstr "Pulsanti:"
+
+msgid "Metrics:"
+msgstr "Metriche:"
+
+msgid "Use the decoration metrics when available"
+msgstr "Usa metriche della decorazione se disponibili"
+
+msgid "Size:"
+msgstr "Dimensione:"
+
+msgid "Spacing:"
+msgstr "Spaziatura:"
+
+msgid "Title:"
+msgstr "Titolo:"
+
+msgid "Show the window title"
+msgstr "Mostra il titolo della finestra"
+
+msgid "Maximum width:"
+msgstr "Larghezza massima:"
+
+msgid "Left margin:"
+msgstr "Margine sinistro:"
+
+msgid "Top margin:"
+msgstr "Margine superiore:"
+
+msgid "Right margin:"
+msgstr "Margine destro:"
+
+msgid "Bottom margin:"
+msgstr "Margine inferiore:"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Behavior"
+msgstr "Comportamento"
