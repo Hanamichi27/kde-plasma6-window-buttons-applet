@@ -57,13 +57,22 @@ kpackagetool6 -t Plasma/Applet -r io.github.hanamichi27.windowbuttons
 
 ## Translating
 
-Copy `po/it.po` to `po/<language>.po`, translate the `msgstr` lines, then compile:
+Translations are welcome. The widget comes in English and Italian.
+
+1. Copy `po/template.pot` to `po/<language>.po`, where `<language>` is a code such as `de`, `fr` or `pt_BR`.
+2. In the header, fill in `Language` and `Plural-Forms` (a program such as Poedit or Lokalize does it for you).
+3. Translate the `msgstr` lines. Keep placeholders such as `%1` as they are. `po/it.po` can be used as an example.
+4. Send the file through an [issue](https://github.com/Hanamichi27/kde-plasma6-window-buttons-applet/issues) or a pull request, together with the translation of the widget name, "Window Buttons", and of its description.
+
+Nothing needs to be compiled to contribute. To try a translation on your own system, create the folder `contents/locale/<language>/LC_MESSAGES`, then compile and update the installed widget:
 
 ```bash
 msgfmt -o contents/locale/<language>/LC_MESSAGES/plasma_applet_io.github.hanamichi27.windowbuttons.mo po/<language>.po
 ```
 
-Create the `LC_MESSAGES` folder first.
+```bash
+kpackagetool6 -t Plasma/Applet -u .
+```
 
 ## Changes, credits, license
 

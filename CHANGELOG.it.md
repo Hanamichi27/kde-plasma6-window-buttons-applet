@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md)
 
+## 2.1.1 (2026-12-16)
+
+### Aggiunte
+- Modello di traduzione (`po/template.pot`) e istruzioni per chi traduce nel README.
+
 ## 2.1.0 (2026-12-16)
 
 ### Aggiunte

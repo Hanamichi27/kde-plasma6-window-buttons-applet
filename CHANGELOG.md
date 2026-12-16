@@ -2,6 +2,11 @@
 
 [Italiano](CHANGELOG.it.md)
 
+## 2.1.1 (2026-12-16)
+
+### Added
+- Translation template (`po/template.pot`) and instructions for translators in the README.
+
 ## 2.1.0 (2026-12-16)
 
 ### Added
