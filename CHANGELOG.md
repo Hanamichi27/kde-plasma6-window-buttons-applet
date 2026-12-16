@@ -2,6 +2,11 @@
 
 [Italiano](CHANGELOG.it.md)
 
+## 2.1.0 (2026-12-16)
+
+### Added
+- Optional circle behind the buttons, with its own color and size, for panels whose color is close to the one of the button symbols (General page). Off by default.
+
 ## 2.0.1 (2026-12-16)
 
 ### Fixed

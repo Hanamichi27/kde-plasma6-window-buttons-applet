@@ -437,6 +437,13 @@ PlasmoidItem {
                 bottom: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? thickPadding : lastPadding
             }
 
+            ButtonBackground {
+                leftPadding: cButton.padding.left
+                rightPadding: cButton.padding.right
+                topPadding: cButton.padding.top
+                bottomPadding: cButton.padding.bottom
+            }
+
             ButtonExtras {
                 active: Plasmoid.configuration.showToolTips && !root.inEditMode && parent.opacity > 0
                 mainText: root.toolTipText(model.buttonType)
@@ -478,6 +485,14 @@ PlasmoidItem {
             rightPadding: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? lastPadding : thickPadding
             topPadding: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? thickPadding : firstPadding
             bottomPadding: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? thickPadding : lastPadding
+
+            ButtonBackground {
+                leftPadding: aButton.leftPadding
+                rightPadding: aButton.rightPadding
+                topPadding: aButton.topPadding
+                bottomPadding: aButton.bottomPadding
+            }
+
             isActive: {
                 if (root.blocksInactiveWindowActions || (root.inactiveStateEnabled && root.existsWindowShown && !root.isLastActiveWindowActive && !root.dimsInactiveWindowActions))
                     return false;

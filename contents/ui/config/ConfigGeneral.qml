@@ -11,6 +11,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
+import org.kde.kquickcontrols as KQControls
 import org.kde.kitemmodels
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -30,6 +31,9 @@ KCM.SimpleKCM {
     property alias cfg_spacing: spacingSpn.value
     property alias cfg_showWindowTitle: showTitleChk.checked
     property alias cfg_titleMaximumWidth: titleWidthSpn.value
+    property alias cfg_showButtonBackground: backgroundChk.checked
+    property alias cfg_buttonBackgroundColor: backgroundColorBtn.color
+    property alias cfg_buttonBackgroundSize: backgroundSizeSpn.value
     property alias cfg_lengthFirstMargin: lengthFirstSpn.value
     property alias cfg_lengthLastMargin: lengthLastSpn.value
     property alias cfg_lengthMarginsLock: lockItem.locked
@@ -254,6 +258,47 @@ KCM.SimpleKCM {
                     stepSize: 20
                     enabled: showTitleChk.enabled && showTitleChk.checked
                     textFromValue: function(value) { return value + " px"; }
+                    valueFromText: function(text) { return parseInt(text); }
+                }
+
+                QQC2.Label {
+                    Layout.minimumWidth: Math.max(centerFactor * root.width, minimumWidth)
+                    text: i18n("Background:")
+                    horizontalAlignment: Text.AlignRight
+                }
+
+                QQC2.CheckBox {
+                    id: backgroundChk
+                    text: i18n("Draw a circle behind the buttons")
+                }
+
+                QQC2.Label {
+                    Layout.minimumWidth: Math.max(centerFactor * root.width, minimumWidth)
+                    text: i18n("Circle color:")
+                    horizontalAlignment: Text.AlignRight
+                    enabled: backgroundChk.checked
+                }
+
+                KQControls.ColorButton {
+                    id: backgroundColorBtn
+                    showAlphaChannel: true
+                    enabled: backgroundChk.checked
+                }
+
+                QQC2.Label {
+                    Layout.minimumWidth: Math.max(centerFactor * root.width, minimumWidth)
+                    text: i18n("Circle size:")
+                    horizontalAlignment: Text.AlignRight
+                    enabled: backgroundChk.checked
+                }
+
+                QQC2.SpinBox {
+                    id: backgroundSizeSpn
+                    from: 50
+                    to: 130
+                    stepSize: 5
+                    enabled: backgroundChk.checked
+                    textFromValue: function(value) { return value + " %"; }
                     valueFromText: function(text) { return parseInt(text); }
                 }
             }

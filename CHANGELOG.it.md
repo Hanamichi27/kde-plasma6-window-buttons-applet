@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md)
 
+## 2.1.0 (2026-12-16)
+
+### Aggiunte
+- Cerchio facoltativo dietro i pulsanti, con colore e dimensione a scelta, per i pannelli di colore simile a quello dei simboli (pagina Generale). Spento in partenza.
+
 ## 2.0.1 (2026-12-16)
 
 ### Correzioni

@@ -158,3 +158,15 @@ msgstr "Generale"
 
 msgid "Behavior"
 msgstr "Comportamento"
+
+msgid "Background:"
+msgstr "Sfondo:"
+
+msgid "Draw a circle behind the buttons"
+msgstr "Cerchio dietro i pulsanti"
+
+msgid "Circle color:"
+msgstr "Colore del cerchio:"
+
+msgid "Circle size:"
+msgstr "Dimensione del cerchio:"

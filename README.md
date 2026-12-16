@@ -12,6 +12,7 @@ Close, minimize, maximize and other window buttons in a Plasma 6 panel, so that 
 - Tooltips with the action and the window title.
 - Middle click on maximize: vertically. Right click: horizontally.
 - Option to hide the titlebar of maximized windows.
+- Optional colored circle behind the buttons, for panels where the symbols are hard to see.
 - English and Italian, following the system language.
 
 ## Requirements

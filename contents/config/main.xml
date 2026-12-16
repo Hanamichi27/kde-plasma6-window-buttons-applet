@@ -9,6 +9,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
   <kcfgfile name="" />
 
   <group name="General">
+    <entry name="showButtonBackground" type="Bool">
+      <default>false</default>
+      <label>draw a circle behind each button</label>
+    </entry>
+    <entry name="buttonBackgroundColor" type="Color">
+      <default>#ffffff</default>
+      <label>color of the circle behind the buttons</label>
+    </entry>
+    <entry name="buttonBackgroundSize" type="Int">
+      <default>100</default>
+      <min>50</min>
+      <max>130</max>
+      <label>size of the circle relative to the button, in percent</label>
+    </entry>
     <entry name="showToolTips" type="Bool">
       <default>true</default>
       <label>show a tooltip with the action and the window title over the buttons</label>
